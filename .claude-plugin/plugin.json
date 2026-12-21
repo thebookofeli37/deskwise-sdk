@@ -1,0 +1,10 @@
+{
+  "name": "deskwise",
+  "version": "0.1.0",
+  "description": "Deskwise, the end-to-end business operations platform, inside Claude Code: give your agent bookings, no-show follow-ups, invoices and payment links, with a receipt for every action.",
+  "author": { "name": "Vellor Systems LLC", "url": "https://deskwise.co" },
+  "homepage": "https://deskwise.co/developers",
+  "repository": "https://github.com/thebookofeli37/deskwise-sdk",
+  "license": "MIT",
+  "keywords": ["mcp", "ai-agents", "booking", "appointments", "invoicing", "payments", "crm", "small-business"]
+}

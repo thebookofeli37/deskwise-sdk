@@ -1,0 +1,61 @@
+{
+  "name": "@deskwise/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK and CLI for Deskwise, the end-to-end business operations platform. Give your agent bookings, no-show follow-ups, invoices and payment links, with a receipt for every action.",
+  "keywords": [
+    "deskwise",
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "agent-tools",
+    "booking",
+    "appointments",
+    "invoicing",
+    "payments",
+    "crm",
+    "small-business",
+    "sdk"
+  ],
+  "homepage": "https://deskwise.co/developers",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thebookofeli37/deskwise-sdk.git",
+    "directory": "packages/typescript"
+  },
+  "bugs": "https://github.com/thebookofeli37/deskwise-sdk/issues",
+  "license": "MIT",
+  "author": "Vellor Systems LLC",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "deskwise": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.6.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

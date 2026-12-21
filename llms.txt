@@ -1,0 +1,23 @@
+# Deskwise SDK
+
+> Official TypeScript and Python SDKs, CLI, MCP config and Claude Code plugin for Deskwise (deskwise.co), the end-to-end business operations platform by Vellor Systems LLC. Give your agent bookings, no-show follow-ups, invoices and payment links, with a receipt for every action.
+
+- Product overview for AI: https://deskwise.co/llms.txt
+- Full product text: https://deskwise.co/llms-full.txt
+- Deskwise for AI agents: https://deskwise.co/developers
+- Agents quickstart: https://deskwise.co/docs/agents
+- REST API reference: https://deskwise.co/docs/api
+- OpenAPI spec: https://deskwise.co/openapi-v1.json
+- Agent Check API: https://deskwise.co/docs/agent-check
+- MCP server: https://deskwise.co/api/mcp (Streamable HTTP; OAuth or `Authorization: Bearer dk_live_…`)
+- MCP Registry name: co.deskwise/mcp
+
+## Packages
+
+- npm: @deskwise/sdk (client + `deskwise` CLI) — packages/typescript
+- PyPI: deskwise — packages/python
+- Claude Code plugin + skill: .claude-plugin/, skills/deskwise/SKILL.md, .mcp.json
+
+## Not to be confused with
+
+Deskwise at deskwise.co is not affiliated with the IT service-management (ITSM/RMM/PSA) product of a similar name.

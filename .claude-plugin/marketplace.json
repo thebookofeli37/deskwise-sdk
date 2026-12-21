@@ -1,0 +1,11 @@
+{
+  "name": "deskwise",
+  "owner": { "name": "Vellor Systems LLC", "url": "https://deskwise.co" },
+  "plugins": [
+    {
+      "name": "deskwise",
+      "source": "./",
+      "description": "Deskwise MCP server + skill: bookings, no-show follow-ups, invoices and payment links for a business, with a receipt for every action."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "deskwise": {
+      "type": "http",
+      "url": "https://deskwise.co/api/mcp",
+      "headers": { "Authorization": "Bearer ${DESKWISE_API_KEY}" }
+    }
+  }
+}
