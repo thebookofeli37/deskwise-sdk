@@ -83,6 +83,15 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(ctx.exception.status, 403)
         self.assertEqual(ctx.exception.body["required"], "contacts:read")
 
+    def test_plan_required(self):
+        t = Fake((402, {"error": "plan_required", "upgrade_url": "https://deskwise.co/subscribe"}))
+        dw = Deskwise(api_key="k", transport=t)
+        with self.assertRaises(DeskwiseError) as ctx:
+            dw.contacts.list()
+        self.assertEqual(ctx.exception.status, 402)
+        self.assertIn("Deskwise plan required", str(ctx.exception))
+        self.assertIn("https://deskwise.co/subscribe", str(ctx.exception))
+
 
 if __name__ == "__main__":
     unittest.main()

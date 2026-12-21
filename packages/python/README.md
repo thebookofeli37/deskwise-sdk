@@ -2,6 +2,8 @@
 
 Python SDK for [Deskwise](https://deskwise.co), the end-to-end business operations platform. Give your agent bookings, no-show follow-ups, invoices and payment links, with a receipt for every action. No dependencies beyond the standard library.
 
+**Requires a paid Deskwise plan (Solo from $99/mo).** Without an active plan, calls fail with HTTP 402 — subscribe at https://deskwise.co/subscribe.
+
 ```bash
 pip install deskwise
 export DESKWISE_API_KEY=dk_live_...   # Settings -> Developers in Deskwise

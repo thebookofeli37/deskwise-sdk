@@ -84,3 +84,14 @@ test("non-2xx responses throw DeskwiseError with the body", async () => {
     return true;
   });
 });
+
+test("402 explains that a paid plan is required", async () => {
+  const { fetch } = fake([{ status: 402, json: { error: "plan_required", upgrade_url: "https://deskwise.co/subscribe" } }]);
+  const dw = new Deskwise({ apiKey: "k", fetch });
+  await assert.rejects(dw.contacts.list(), (e) => {
+    assert.ok(e instanceof DeskwiseError);
+    assert.equal(e.status, 402);
+    assert.match(e.message, /Deskwise plan required — subscribe at https:\/\/deskwise\.co\/subscribe/);
+    return true;
+  });
+});

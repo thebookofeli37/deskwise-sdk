@@ -1,6 +1,6 @@
 {
   "name": "@deskwise/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "TypeScript SDK and CLI for Deskwise, the end-to-end business operations platform. Give your agent bookings, no-show follow-ups, invoices and payment links, with a receipt for every action.",
   "keywords": [
     "deskwise",

@@ -21,7 +21,9 @@ export * from "./types.js";
 
 export const DEFAULT_BASE_URL = "https://deskwise.co";
 export const MCP_PROTOCOL_VERSION = "2025-06-18";
-export const VERSION = "0.1.0";
+export const VERSION = "0.1.1";
+/** What a 402 means: the key or token is valid, but the business has no active paid plan. */
+export const PLAN_REQUIRED_MESSAGE = "Deskwise plan required — subscribe at https://deskwise.co/subscribe";
 
 export interface DeskwiseOptions {
   /** A workspace API key (dk_live_…). Defaults to process.env.DESKWISE_API_KEY. */
@@ -32,13 +34,13 @@ export interface DeskwiseOptions {
   fetch?: typeof fetch;
 }
 
-/** Thrown for any non-2xx response. `body` is the parsed JSON error when there is one. */
+/** Thrown for any non-2xx response. `body` is the parsed JSON error when there is one. 402 means a paid Deskwise plan is required. */
 export class DeskwiseError extends Error {
   readonly status: number;
   readonly body: unknown;
   constructor(status: number, body: unknown) {
     const code = body && typeof body === "object" && "error" in body ? String((body as { error: unknown }).error) : `http_${status}`;
-    super(`Deskwise API error ${status}: ${code}`);
+    super(status === 402 ? PLAN_REQUIRED_MESSAGE : `Deskwise API error ${status}: ${code}`);
     this.name = "DeskwiseError";
     this.status = status;
     this.body = body;

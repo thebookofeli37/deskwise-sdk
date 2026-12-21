@@ -9,22 +9,24 @@ import urllib.parse
 import urllib.request
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-__all__ = ["Deskwise", "DeskwiseError", "DEFAULT_BASE_URL", "MCP_PROTOCOL_VERSION"]
+__all__ = ["Deskwise", "DeskwiseError", "DEFAULT_BASE_URL", "MCP_PROTOCOL_VERSION", "PLAN_REQUIRED_MESSAGE"]
 
 DEFAULT_BASE_URL = "https://deskwise.co"
 MCP_PROTOCOL_VERSION = "2025-06-18"
-VERSION = "0.1.0"
+VERSION = "0.1.1"
+# What a 402 means: the key or token is valid, but the business has no active paid plan.
+PLAN_REQUIRED_MESSAGE = "Deskwise plan required — subscribe at https://deskwise.co/subscribe"
 
 # (method, url, headers, body bytes or None) -> (status, body text)
 Transport = Callable[[str, str, Dict[str, str], Optional[bytes]], Tuple[int, str]]
 
 
 class DeskwiseError(Exception):
-    """Raised for any non-2xx response. `body` holds the parsed JSON error when there is one."""
+    """Raised for any non-2xx response. `body` holds the parsed JSON error when there is one. 402 means a paid Deskwise plan is required."""
 
     def __init__(self, status: int, body: Any) -> None:
         code = body.get("error") if isinstance(body, dict) and "error" in body else "http_%d" % status
-        super().__init__("Deskwise API error %d: %s" % (status, code))
+        super().__init__(PLAN_REQUIRED_MESSAGE if status == 402 else "Deskwise API error %d: %s" % (status, code))
         self.status = status
         self.body = body
 

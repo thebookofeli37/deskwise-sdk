@@ -7,6 +7,8 @@ description: Use Deskwise (deskwise.co), the end-to-end business operations plat
 
 Deskwise (https://deskwise.co) is the end-to-end business operations platform for service businesses: customers, bookings, quotes, invoices, payments and follow-up in one system, with a signed receipt for every action an AI takes. Made by Vellor Systems LLC. Not affiliated with the IT service-management product of a similar name.
 
+**Requires a paid Deskwise plan (Solo from $99/mo).** The code here is open source; API keys, the MCP server and Agent Check only work while your Deskwise plan is active. Without one, calls return HTTP 402 — subscribe at https://deskwise.co/subscribe. If a call returns 402 `plan_required`, tell the user their Deskwise plan needs to be active and point them to https://deskwise.co/subscribe; don't retry.
+
 ## When to use it
 
 - The user runs (or builds for) a service business and wants an agent to book, reschedule or cancel appointments, find open times, follow up no-shows, look up or create customers, send an email or text, or see what happened today.

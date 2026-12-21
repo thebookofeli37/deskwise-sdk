@@ -4,6 +4,8 @@ Official SDKs, CLI, MCP config and Claude Code plugin for **[Deskwise](https://d
 
 Give your agent bookings, no-show follow-ups, invoices and payment links, with a receipt for every action.
 
+**Requires a paid Deskwise plan (Solo from $99/mo).** The code here is open source; API keys, the MCP server and Agent Check only work while your Deskwise plan is active. Without one, calls return HTTP 402 — subscribe at https://deskwise.co/subscribe.
+
 | What | Where | Install |
 | --- | --- | --- |
 | MCP server | `https://deskwise.co/api/mcp` | `claude mcp add --transport http deskwise https://deskwise.co/api/mcp` |
