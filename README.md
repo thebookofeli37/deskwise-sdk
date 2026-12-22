@@ -1,5 +1,7 @@
 # Deskwise SDK
 
+[![Deskwise MCP connector](https://glama.ai/mcp/connectors/co.deskwise/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/co.deskwise/mcp)
+
 Official SDKs, CLI, MCP config and Claude Code plugin for **[Deskwise](https://deskwise.co)**, the end-to-end business operations platform.
 
 Give your agent bookings, no-show follow-ups, invoices and payment links, with a receipt for every action.
@@ -25,6 +27,10 @@ Until the packages are on npm and PyPI, install from this repo: `pip install "gi
 - **Agent Check** for agents you build: ask before acting (`allow` / `deny` / `needs_approval`), report after, get a signed receipt for both.
 
 First contact with a new person always comes back as `confirmation_required` with a preview, and anything above the workspace's limits waits for a person's approval.
+
+## Try it on Glama
+
+Deskwise is listed as an MCP connector on [Glama](https://glama.ai/mcp/connectors/co.deskwise/mcp). There you can browse the server's tools, check its quality score and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before connecting it to your own agent.
 
 ## Quickstart
 
